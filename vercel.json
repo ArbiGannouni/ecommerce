@@ -1,0 +1,34 @@
+{
+    "version": 2,
+    "builds": [
+        {
+            "src": "backend/server.js",
+            "use": "@vercel/node"
+        },
+        {
+            "src": "frontend/package.json",
+            "use": "@vercel/static-build",
+            "config": {
+                "distDir": "dist"
+            }
+        }
+    ],
+    "rewrites": [
+        {
+            "source": "/api/(.*)",
+            "destination": "backend/server.js"
+        },
+        {
+            "source": "/uploads/(.*)",
+            "destination": "backend/server.js"
+        },
+        {
+            "source": "/assets/(.*)",
+            "destination": "frontend/assets/$1"
+        },
+        {
+            "source": "/((?!api|uploads|assets).*)",
+            "destination": "frontend/index.html"
+        }
+    ]
+}
